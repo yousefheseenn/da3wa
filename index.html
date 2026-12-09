@@ -5,109 +5,164 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دعوة — دعوات فرح رقمية توصلك في دقايق</title>
 <meta name="description" content="دعوات فرح رقمية بالعربي: دعوة صورة، دعوة ويب بلينك خاص، و دعوة فيديو. تطلب، تكتب البيانات، و توصلك دعوتك على الواتساب.">
-<meta name="theme-color" content="#14100D">
+<meta name="theme-color" content="#0E0B09">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
-<body>
+<body class="lp">
 
-<header class="topbar">
+<header class="topbar topbar--float">
   <a class="brand" href="index.html">دعوة<span>.</span></a>
   <nav class="nav">
     <a href="#plans">الأنواع</a>
     <a href="#how">إزاي بيشتغل</a>
-    <a href="order.html">اطلب</a>
   </nav>
+  <a class="btn btn--solid btn--sm topbar__cta" href="order.html">اطلب دعوتك</a>
 </header>
 
-<section class="hero">
-  <p class="eyebrow">دعوات فرح رقمية</p>
-  <h1>دعوة فرحك جاهزة<br>قبل ما تقفل الصفحة</h1>
-  <p>اكتب اسمين و تاريخ و مكان، و تاخد دعوة بالعربي على لينك خاص بيك، أو صورة جاهزة للواتساب، أو فيديو ١٥ ثانية. من غير تصميم و من غير انتظار.</p>
-  <div class="cta-row">
-    <a class="btn btn--solid" href="order.html">اعمل دعوتك</a>
-    <a class="btn btn--ghost" href="invite.html">شوف مثال</a>
+<section class="hero2">
+  <img class="hero2__bg" src="cover.jpg" alt="" fetchpriority="high">
+  <div class="hero2__veil"></div>
+  <div class="hero2__in">
+    <p class="eyebrow">دعوات فرح رقمية</p>
+    <h1>دعوة فرحك جاهزة<br><em>قبل ما تقفل الصفحة</em></h1>
+    <p class="hero2__sub">اكتب اسمين و تاريخ و مكان، و تاخد دعوة بالعربي جاهزة تبعتها على واتساب. من غير تصميم و من غير انتظار.</p>
+    <div class="cta-row">
+      <a class="btn btn--solid" href="order.html">اعمل دعوتك</a>
+      <a class="btn btn--ghost" href="invite.html?d=eyJncm9vbSI6Itij2K3ZhdivIiwiYnJpZGUiOiLYs9in2LHYqSIsImRhdGUiOiIyMDI3LTA1LTIwIiwidGltZSI6IjIwOjAwIiwidmVudWUiOiLZgdmG2K_ZgiDZhdin2LHZitmI2Kog2KfZhNiy2YXYp9mE2YPYjCDYp9mE2YLYp9mH2LHYqSJ9">شوف مثال حقيقي</a>
+    </div>
+    <ul class="trust">
+      <li><b>٤</b> أنواع دعوة</li>
+      <li><b>دقايق</b> و الدعوة جاهزة</li>
+      <li><b>واتساب</b> توصلك عليه</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="preview">
+  <div class="wrap">
+    <p class="kicker">شكل الدعوة</p>
+    <h2>دي دعوة حقيقية، مش موك أب</h2>
+    <div class="orn"><span></span><i></i><span></span></div>
+    <div class="showcase">
+      <figure class="phone">
+        <img src="preview.jpg" alt="دعوة فرح على الموبايل" loading="lazy">
+      </figure>
+      <ul class="showcase__list">
+        <li><b>الأسماء بخط عربي</b> و التاريخ بالميلادي.</li>
+        <li><b>عد تنازلي</b> للفرح و المكان بزرار خريطة.</li>
+        <li><b>برنامج اليوم</b> و ألبوم صور.</li>
+        <li><b>تأكيد حضور</b> الضيف بيدوس زرار و ردّه يوصل.</li>
+        <li><b>موسيقى</b> و زرار مشاركة على واتساب.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="section section--alt" id="plans">
   <div class="wrap">
+    <p class="kicker">الأنواع</p>
     <h2>اختار نوع الدعوة</h2>
     <div class="orn"><span></span><i></i><span></span></div>
     <p class="lede">كل الأسعار بالجنيه المصري، و الدفع بعد ما تشوف دعوتك.</p>
 
     <div class="plans">
       <article class="plan">
-        <div class="plan__top"><span class="plan__name">دعوة صورة</span><span class="plan__price">١٠٠ <small>ج.م</small></span></div>
+        <div class="plan__top">
+          <span class="plan__name">دعوة صورة</span>
+          <span class="plan__price">١٠٠ <small>ج.م</small></span>
+        </div>
         <ul>
           <li>صورة دعوة بتصميم جاهز</li>
-          <li>اسمين و تاريخ</li>
-          <li>مقاس مناسب للواتساب و ستوري انستجرام</li>
+          <li>الاسمين و التاريخ</li>
+          <li>مقاس مناسب للواتساب و الستوري</li>
         </ul>
+        <a class="plan__cta" href="order.html">اطلبها</a>
       </article>
 
       <article class="plan">
-        <div class="plan__top"><span class="plan__name">دعوة ويب</span><span class="plan__price">١٥٠ <small>ج.م</small></span></div>
+        <div class="plan__top">
+          <span class="plan__name">دعوة ويب</span>
+          <span class="plan__price">١٥٠ <small>ج.م</small></span>
+        </div>
         <ul>
-          <li>صفحة دعوة على لينك خاص</li>
-          <li>٤ صور، المكان مع زرار خريطة، برنامج اليوم</li>
-          <li>عداد تنازلي، موسيقى، و تأكيد حضور</li>
+          <li>صفحة دعوة على لينك خاص بيك</li>
+          <li>المكان بزرار خريطة و برنامج اليوم</li>
+          <li>ألبوم صورك، موسيقى، و تأكيد حضور</li>
         </ul>
+        <a class="plan__cta" href="order.html">اطلبها</a>
       </article>
 
       <article class="plan">
-        <div class="plan__top"><span class="plan__name">دعوة فيديو</span><span class="plan__price">٢٠٠ <small>ج.م</small></span></div>
+        <div class="plan__top">
+          <span class="plan__name">دعوة فيديو</span>
+          <span class="plan__price">٢٠٠ <small>ج.م</small></span>
+        </div>
         <ul>
-          <li>فيديو ١٥ إلى ٣٠ ثانية</li>
-          <li>الأسماء و التاريخ و الموسيقى</li>
-          <li>ملف يشتغل على الواتساب</li>
+          <li>فيديو ١٥ ثانية بالأسماء و التاريخ</li>
+          <li>موسيقى و حركة هادية</li>
+          <li>ملف بيشتغل على الواتساب</li>
         </ul>
+        <a class="plan__cta" href="order.html">اطلبها</a>
       </article>
 
       <article class="plan plan--featured">
         <span class="tag">الأكثر طلباً</span>
-        <div class="plan__top"><span class="plan__name">الباقة الكاملة</span><span class="plan__price">٣٥٠ <small>ج.م</small></span></div>
+        <div class="plan__top">
+          <span class="plan__name">الباقة الكاملة</span>
+          <span class="plan__price">٣٥٠ <small>ج.م</small></span>
+        </div>
         <ul>
-          <li>دعوة صورة + دعوة ويب + دعوة فيديو</li>
-          <li>نفس البيانات تدخل مرة واحدة</li>
-          <li>توفير ١٠٠ جنيه عن السعر المنفصل</li>
+          <li>صورة + ويب + فيديو مع بعض</li>
+          <li>أوفر ١٠٠ جنيه من سعرهم منفصلين</li>
+          <li>كل حاجة من نفس البيانات مرة واحدة</li>
         </ul>
+        <a class="plan__cta plan__cta--solid" href="order.html">اطلب الباقة</a>
       </article>
     </div>
-    <p class="note" style="text-align:center;margin-top:14px">الدومين الخاص (مثل اسم العروسين .com) اختياري و بيتحاسب عليه العميل لوحده.</p>
   </div>
 </section>
 
 <section class="section" id="how">
   <div class="wrap">
-    <h2>إزاي بيشتغل</h2>
+    <p class="kicker">إزاي بيشتغل</p>
+    <h2>تلات خطوات</h2>
     <div class="orn"><span></span><i></i><span></span></div>
-    <div class="steps">
-      <div class="step"><span class="step__n">١</span><p><b>اختار النوع</b> من الأنواع اللي فوق.</p></div>
-      <div class="step"><span class="step__n">٢</span><p><b>اكتب البيانات</b>: اسم العروسين، التاريخ، الوقت، المكان، و رقم واتساب للتواصل.</p></div>
-      <div class="step"><span class="step__n">٣</span><p><b>استلم دعوتك</b> على طول: لينك أو صورة أو فيديو، و ابعتها لكل الناس.</p></div>
+    <div class="steps steps--big">
+      <div class="step">
+        <span class="step__n">١</span>
+        <p><b>اختار النوع</b> و اكتب اسم العروسين و التاريخ و المكان و رقمك.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">٢</span>
+        <p><b>دوس "اعمل الدعوة"</b> و هتلاقي لينك دعوتك و الصورة جاهزين في نفس اللحظة.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">٣</span>
+        <p><b>ابعت اللينك</b> لكل المدعوين على واتساب، و تابع ردود الحضور.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="band">
   <div class="wrap">
-    <h2>جاهز تبدأ؟</h2>
-    <div class="orn"><span></span><i></i><span></span></div>
-    <p class="lede">الدعوة بتتعمل في نفس الصفحة، و مش محتاج حساب و لا تطبيق.</p>
+    <h2>محتاج دعوة النهاردة؟</h2>
+    <p>ابعتلنا على واتساب و هنعملهالك في نفس اليوم.</p>
     <div class="cta-row">
-      <a class="btn btn--solid" href="order.html">اطلب دعوة</a>
-      <a class="btn btn--ghost" href="https://wa.me/201102906890">كلمنا على واتساب</a>
+      <a class="btn btn--solid" href="https://wa.me/201102906890" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="btn btn--ghost" href="order.html">اطلب من الموقع</a>
     </div>
   </div>
 </section>
 
-<footer class="foot">
-  <p>دعوة — دعوات فرح رقمية · القاهرة</p>
-  <p style="margin-top:6px"><a href="order.html">اطلب</a> · <a href="invite.html">مثال</a> · <a href="https://wa.me/201102906890">واتساب</a></p>
+<footer class="foot foot--big">
+  <p class="foot__brand">دعوة<span>.</span></p>
+  <p>دعوات فرح رقمية بالعربي — صورة، ويب، فيديو.</p>
+  <p><a href="order.html">اطلب</a> · <a href="https://wa.me/201102906890" target="_blank" rel="noopener">واتساب</a></p>
 </footer>
 
 </body>
