@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة فرح</title>
+<meta name="theme-color" content="#14100D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.inv-hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;padding:44px 20px}
+.inv-hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.inv-hero__veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,13,.86),rgba(20,16,13,.42) 30%,rgba(20,16,13,.55) 60%,rgba(20,16,13,.97))}
+.inv-hero__in{text-align:center;max-width:560px;width:100%}
+.verse{font-family:var(--naskh);font-size:13px;line-height:2;color:rgba(247,241,230,.72);max-width:34ch;margin:0 auto 18px}
+.names{font-family:var(--display);font-size:clamp(46px,15vw,80px);line-height:1.15;display:flex;align-items:center;justify-content:center;gap:12px}
+.names .w{font-family:var(--naskh);font-size:.42em;color:var(--gold)}
+.invite-line{margin-top:12px;font-size:14px;color:rgba(247,241,230,.8);font-weight:300}
+.inv-date{margin-top:6px;color:var(--gold);font-size:14px;font-weight:500}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);max-width:330px;margin:22px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.cd div{display:flex;flex-direction:column;align-items:center;position:relative}
+.cd div+div::before{content:"";position:absolute;inset-inline-start:0;top:14%;height:72%;width:1px;background:var(--line)}
+.cd b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--muted-2);font-weight:300}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:22px}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 74%;max-width:300px;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(198,166,103,.2);border-radius:3px;scroll-snap-align:center}
+.tl{list-style:none;padding:0;margin:20px 0 0}
+.tl li{display:flex;gap:14px;padding-bottom:18px}
+.tl time{flex:0 0 62px;color:var(--gold);font-size:13px;font-weight:500}
+.tl p{font-size:14px;color:var(--muted);font-weight:300}
+.tl b{color:var(--ivory);font-weight:500;display:block;font-size:15px}
+.dock{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:20}
+.dock button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(198,166,103,.45);background:rgba(20,16,13,.72);backdrop-filter:blur(12px);color:var(--gold);display:grid;place-items:center;cursor:pointer}
+.dock svg{width:20px;height:20px;fill:currentColor}
+</style>
+</head>
+<body>
+
+<header class="inv-hero">
+  <img class="inv-hero__bg" src="cover.jpg" alt="" fetchpriority="high">
+  <div class="inv-hero__veil"></div>
+  <div class="inv-hero__in">
+    <p class="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+    <h1 class="names"><span id="n-groom">عمر</span><span class="w">و</span><span id="n-bride">ليلى</span></h1>
+    <p class="invite-line">يتشرفان بدعوتكم لحضور حفل زفافهما</p>
+    <p class="inv-date" id="date-line">الجمعة ١٢ مارس ٢٠٢٧</p>
+    <div class="cd">
+      <div><b data-cd="d">—</b><span>يوم</span></div>
+      <div><b data-cd="h">—</b><span>ساعة</span></div>
+      <div><b data-cd="m">—</b><span>دقيقة</span></div>
+      <div><b data-cd="s">—</b><span>ثانية</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <h2>الموعد و المكان</h2>
+      <div class="orn"><span></span><i></i><span></span></div>
+      <div class="card" style="margin-top:20px;text-align:center">
+        <p style="font-size:18px;font-weight:700" id="venue">قصر الماريوت</p>
+        <p style="color:var(--muted);font-size:14px" id="when">٧:٠٠ مساءً</p>
+        <a class="btn btn--sm btn--ghost" id="map-btn" style="margin-top:12px" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <h2>برنامج اليوم</h2>
+      <div class="orn"><span></span><i></i><span></span></div>
+      <ul class="tl">
+        <li><time>٦:٣٠ م</time><p><b>استقبال الضيوف</b>قهوة و حلويات قبل الدخول.</p></li>
+        <li><time>٧:٣٠ م</time><p><b>زفة العروسين</b>دخول العروسين على المزيكا.</p></li>
+        <li><time>٨:٣٠ م</time><p><b>العشاء</b>بوفيه مفتوح.</p></li>
+        <li><time>٩:٣٠ م</time><p><b>تقطيع التورتة</b>و أول رقصة.</p></li>
+        <li><time>١٠:٠٠ م</time><p><b>الرقص و السمر</b>لحد آخر الليل.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>لحظات</h2>
+      <div class="orn"><span></span><i></i><span></span></div>
+      <div class="gal">
+        <img src="gallery-1.jpg" alt="ورد أبيض" loading="lazy">
+        <img src="gallery-2.jpg" alt="ترابيزة العشاء" loading="lazy">
+        <img src="gallery-3.jpg" alt="تفاصيل الحنة" loading="lazy">
+        <img src="gallery-4.jpg" alt="حوش القصر بالليل" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="rsvp">
+    <div class="wrap">
+      <h2>تأكيد الحضور</h2>
+      <div class="orn"><span></span><i></i><span></span></div>
+      <form class="card" id="rsvp-form" style="margin-top:20px" novalidate>
+        <div class="field"><label for="r-name">الاسم</label><input id="r-name" type="text" placeholder="اسمك" required></div>
+        <fieldset class="field" style="border:0;padding:0;margin:0 0 14px">
+          <legend>هتحضر؟</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="attend" value="هحضر" checked><span>هحضر بإذن الله</span></label>
+            <label class="pick"><input type="radio" name="attend" value="مش هقدر"><span>مش هقدر أجي</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="r-guests">عدد الأفراد</label><input id="r-guests" type="text" inputmode="numeric" value="1"></div>
+        <div class="field"><label for="r-note">كلمة للعروسين <span style="color:var(--muted-2)">(اختياري)</span></label><textarea id="r-note"></textarea></div>
+        <button class="btn btn--solid btn--wide" type="submit">أكد الحضور</button>
+        <p class="status" id="r-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="card" id="r-thanks" hidden style="margin-top:14px;text-align:center">
+        <p style="font-size:17px;font-weight:700">تم تسجيل ردك</p>
+        <p style="color:var(--muted);font-size:14px" id="r-thanks-text"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dock">
+  <button type="button" id="music-btn" aria-pressed="false" aria-label="تشغيل الموسيقى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+  <button type="button" id="share-btn" aria-label="مشاركة على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M12 3 7.5 7.5M12 3l4.5 4.5"/></svg></button>
+  <button type="button" id="img-btn" aria-label="حمّل صورة الدعوة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 15l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="gen.js"></script>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var data = GEN.decode(p.get('d') || '') || { groom: 'عمر', bride: 'ليلى', date: '2027-03-12', time: '19:00', venue: 'قصر الماريوت، الزمالك، القاهرة' };
+  var orderId = p.get('id') || '';
+
+  document.getElementById('n-groom').textContent = data.groom || '';
+  document.getElementById('n-bride').textContent = data.bride || '';
+  document.getElementById('date-line').textContent = GEN.fmtDate(data.date);
+  document.getElementById('venue').textContent = data.venue || '';
+  document.getElementById('when').textContent = GEN.fmtTime(data.time);
+  document.title = 'دعوة فرح ' + (data.groom || '') + ' و ' + (data.bride || '');
+  document.getElementById('map-btn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(data.venue || '');
+
+  var target = new Date((data.date || '2027-03-12') + 'T' + (data.time || '19:00') + ':00+02:00');
+  var cd = { d: document.querySelector('[data-cd=d]'), h: document.querySelector('[data-cd=h]'), m: document.querySelector('[data-cd=m]'), s: document.querySelector('[data-cd=s]') };
+  function two(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var ms = target - Date.now(); if (isNaN(target)) return; if (ms < 0) ms = 0;
+    var s = Math.floor(ms / 1000);
+    cd.d.textContent = GEN.ar(two(Math.floor(s / 86400)));
+    cd.h.textContent = GEN.ar(two(Math.floor((s % 86400) / 3600)));
+    cd.m.textContent = GEN.ar(two(Math.floor((s % 3600) / 60)));
+    cd.s.textContent = GEN.ar(two(s % 60));
+  }
+  tick(); setInterval(tick, 1000);
+
+  var audio = document.getElementById('bgm'), mb = document.getElementById('music-btn');
+  mb.addEventListener('click', function () {
+    if (audio.paused) { audio.play().catch(function () {}); mb.setAttribute('aria-pressed', 'true'); }
+    else { audio.pause(); mb.setAttribute('aria-pressed', 'false'); }
+  });
+  audio.addEventListener('pause', function () { mb.setAttribute('aria-pressed', 'false'); });
+
+  document.getElementById('share-btn').addEventListener('click', function () {
+    var text = 'دعوة فرح ' + (data.groom || '') + ' و ' + (data.bride || '') + '\n' + GEN.fmtDate(data.date) + ' — ' + (data.venue || '') + '\n' + location.href;
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+
+  document.getElementById('img-btn').addEventListener('click', function () {
+    document.fonts.ready.then(function () { GEN.downloadCard(data, 'invitation.png'); });
+  });
+
+  var form = document.getElementById('rsvp-form'), st = document.getElementById('r-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('r-name').value.trim();
+    if (name.length < 2) { st.textContent = 'اكتب اسمك.'; st.className = 'status err'; return; }
+    var attend = (form.querySelector('[name=attend]:checked') || {}).value || 'هحضر';
+    var payload = { action: 'rsvp', order_id: orderId || ((data.groom || '') + '-' + (data.bride || '')), name: name, attend: attend, guests: document.getElementById('r-guests').value.trim(), note: document.getElementById('r-note').value.trim() };
+    if (window.PLATFORM && PLATFORM.API) {
+      try { fetch(PLATFORM.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(function () {}); } catch (err) {}
+    }
+    if (!(window.PLATFORM && PLATFORM.API)) {
+      var msg = 'رد على دعوة ' + (data.groom || '') + ' و ' + (data.bride || '') + '\n' +
+        'الاسم: ' + name + '\nالحضور: ' + attend + '\nالعدد: ' + payload.guests +
+        (payload.note ? '\nكلمة: ' + payload.note : '');
+      window.open('https://wa.me/' + ((window.PLATFORM || {}).WHATSAPP || '') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    }
+    form.hidden = true;
+    var th = document.getElementById('r-thanks'); th.hidden = false;
+    document.getElementById('r-thanks-text').textContent = 'شكراً يا ' + name.split(' ')[0] + (attend === 'مش هقدر' ? '، هنفتقدك.' : '، مستنيينك.');
+    th.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+</script>
+</body>
+</html>
