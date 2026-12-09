@@ -46,6 +46,10 @@
       <div class="field"><label for="f-venue">المكان</label><input id="f-venue" name="venue" type="text" placeholder="اسم القاعة أو الفندق و المنطقة" required></div>
       <div class="field"><label for="f-phone">رقم واتساب للتواصل</label><input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
       <div class="field"><label for="f-notes">ملاحظات <span style="color:var(--muted-2)">(اختياري)</span></label><textarea id="f-notes" name="notes" placeholder="أي حاجة تحب تضيفها"></textarea></div>
+      <div class="field"><label for="f-photos">صورك <span style="color:var(--muted-2)">(اختياري)</span></label>
+        <textarea id="f-photos" name="photos" placeholder="حط لينك صورة في كل سطر (من جوجل درايف أو أي لينك مباشر)"></textarea>
+        <small style="display:block;margin-top:6px;color:var(--muted-2);font-size:12px">لو مفيش صور، هنستخدم صور جاهزة من عندنا.</small>
+      </div>
 
       <button class="btn btn--solid btn--wide" type="submit" id="submit-btn">اعمل الدعوة</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -68,7 +72,8 @@
         <button class="btn btn--sm btn--ghost" type="button" id="vid-btn">اعمل فيديو الدعوة</button>
       </div>
       <p class="status" id="vid-status" style="text-align:start"></p>
-      <p class="note" style="margin-top:12px">الطلب اتبعت للفريق. لو حصلت مشكلة كلمنا على واتساب.</p>
+      <p class="status" id="order-status" role="status" aria-live="polite" style="margin-top:12px"></p>
+      <p class="note" style="margin-top:8px">لو الشبكة قطعت عندك، ابعت نفس التفاصيل على واتساب من الزرار اللي فوق.</p>
     </div>
   </div>
 </section>
@@ -96,14 +101,7 @@
   }
 
   function post(payload) {
-    if (!window.PLATFORM || !PLATFORM.API) return;
-    try {
-      fetch(PLATFORM.API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(function () {});
-    } catch (e) {}
+    return GEN.post(payload);
   }
 
   form.addEventListener('submit', function (e) {
@@ -111,7 +109,8 @@
     var data = {
       groom: val('f-groom'), bride: val('f-bride'),
       date: val('f-date'), time: val('f-time'),
-      venue: val('f-venue'), phone: val('f-phone'), notes: val('f-notes')
+      venue: val('f-venue'), phone: val('f-phone'), notes: val('f-notes'),
+      photos: val('f-photos').split(/[\n,\s]+/).map(function(u){return u.trim();}).filter(function(u){return /^https?:\/\//.test(u);}).slice(0,6)
     };
     if (!data.groom || !data.bride || !data.date || !data.time || !data.venue || !data.phone) {
       setStatus('املا الاسمين و التاريخ و المكان و رقم الواتساب.', true); return;
@@ -124,11 +123,11 @@
     var id = 'ORD-' + Date.now().toString(36).toUpperCase();
     var link = location.origin + location.pathname.replace(/order\.html$/, '') + 'invite.html?d=' + encodeURIComponent(GEN.encode(data));
 
-    post({
+    var sent = post({
       action: 'order', id: id, product: prod,
       couple: data.groom + ' و ' + data.bride,
       date: data.date, time: data.time, venue: data.venue,
-      whatsapp: data.phone, notes: data.notes, link: link
+      whatsapp: data.phone, notes: data.notes, photos: (data.photos || []).join(' | '), link: link
     });
 
     if (!(window.PLATFORM && PLATFORM.API)) {
@@ -139,6 +138,7 @@
         'التاريخ: ' + GEN.fmtDate(data.date) + ' - ' + GEN.fmtTime(data.time) + '\n' +
         'المكان: ' + data.venue + '\n' +
         'واتساب العريس: ' + data.phone + '\n' +
+        (data.photos && data.photos.length ? 'صور: ' + data.photos.join(' | ') + '\n' : '') +
         (data.notes ? 'ملاحظات: ' + data.notes + '\n' : '') +
         'الدعوة: ' + link;
       window.open('https://wa.me/' + ((window.PLATFORM || {}).WHATSAPP || '') + '?text=' + encodeURIComponent(om), '_blank', 'noopener');
@@ -157,6 +157,24 @@
     result.hidden = false;
     setStatus('');
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    var ost = document.getElementById('order-status');
+    if (!sent) {
+      ost.textContent = 'مفيش اتصال بالسيرفر دلوقتي. ابعت الطلب على واتساب من الزرار اللي فوق.';
+      ost.className = 'status err';
+    } else {
+      ost.textContent = 'بنتأكد إن الطلب وصل...';
+      ost.className = 'status';
+      GEN.confirmRetry(id, 'order').then(function (ok) {
+        if (ok) {
+          ost.textContent = 'الطلب وصل واتسجل. هنكلمك على واتساب.';
+          ost.className = 'status ok';
+        } else {
+          ost.textContent = 'مش قادرين نتأكد إن الطلب وصل. ابعت الطلب على واتساب من الزرار اللي فوق عشان ما يضيعش.';
+          ost.className = 'status err';
+        }
+      });
+    }
   });
 
   document.getElementById('copy-btn').addEventListener('click', function () {
