@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اطلب دعوة — دعوة</title>
+<meta name="theme-color" content="#14100D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">دعوة<span>.</span></a>
+  <nav class="nav"><a href="index.html#plans">الأنواع</a><a href="invite.html">مثال</a></nav>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <h2>اطلب دعوتك</h2>
+    <div class="orn"><span></span><i></i><span></span></div>
+    <p class="lede">املا البيانات مرة واحدة، و تاخد الدعوة على طول.</p>
+
+    <form class="card" id="order-form" style="margin-top:22px" novalidate>
+      <fieldset class="field" style="border:0;padding:0;margin:0 0 14px">
+        <legend>نوع الدعوة</legend>
+        <div class="picks" id="product-picks">
+          <label class="pick"><input type="radio" name="product" value="image" data-price="100"><span>دعوة صورة — ١٠٠ ج.م<small>صورة جاهزة للواتساب</small></span></label>
+          <label class="pick"><input type="radio" name="product" value="web" data-price="150" checked><span>دعوة ويب — ١٥٠ ج.م<small>لينك دعوة بصفحة كاملة</small></span></label>
+          <label class="pick"><input type="radio" name="product" value="video" data-price="200"><span>دعوة فيديو — ٢٠٠ ج.م<small>فيديو ١٥ ثانية</small></span></label>
+          <label class="pick"><input type="radio" name="product" value="bundle" data-price="350"><span>الباقة الكاملة — ٣٥٠ ج.م<small>صورة + ويب + فيديو</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="grid2">
+        <div class="field"><label for="f-groom">اسم العريس</label><input id="f-groom" name="groom" type="text" placeholder="مثال: عمر" required></div>
+        <div class="field"><label for="f-bride">اسم العروسة</label><input id="f-bride" name="bride" type="text" placeholder="مثال: ليلى" required></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="f-date">تاريخ الفرح</label><input id="f-date" name="date" type="date" required></div>
+        <div class="field"><label for="f-time">ميعاد الفرح</label><input id="f-time" name="time" type="time" required></div>
+      </div>
+      <div class="field"><label for="f-venue">المكان</label><input id="f-venue" name="venue" type="text" placeholder="اسم القاعة أو الفندق و المنطقة" required></div>
+      <div class="field"><label for="f-phone">رقم واتساب للتواصل</label><input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
+      <div class="field"><label for="f-notes">ملاحظات <span style="color:var(--muted-2)">(اختياري)</span></label><textarea id="f-notes" name="notes" placeholder="أي حاجة تحب تضيفها"></textarea></div>
+
+      <button class="btn btn--solid btn--wide" type="submit" id="submit-btn">اعمل الدعوة</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="card" id="result" hidden style="margin-top:16px">
+      <h3 style="font-size:18px">دعوتك جاهزة</h3>
+      <p class="note" id="result-note" style="margin-top:6px"></p>
+
+      <div class="field" style="margin-top:14px" id="link-box">
+        <label for="out-link">لينك الدعوة</label>
+        <input id="out-link" type="text" readonly>
+      </div>
+      <div class="cta-row" style="justify-content:flex-start">
+        <button class="btn btn--sm btn--ghost" type="button" id="copy-btn">انسخ اللينك</button>
+        <a class="btn btn--sm btn--solid" id="wa-btn" target="_blank" rel="noopener">ابعت على واتساب</a>
+      </div>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:10px">
+        <button class="btn btn--sm btn--ghost" type="button" id="img-btn">حمّل صورة الدعوة</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="vid-btn">اعمل فيديو الدعوة</button>
+      </div>
+      <p class="status" id="vid-status" style="text-align:start"></p>
+      <p class="note" style="margin-top:12px">الطلب اتبعت للفريق. لو حصلت مشكلة كلمنا على واتساب.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><p>دعوة — دعوات فرح رقمية</p></footer>
+
+<script src="config.js"></script>
+<script src="gen.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('order-form');
+  var status = document.getElementById('status');
+  var result = document.getElementById('result');
+  var outLink = document.getElementById('out-link');
+  var waBtn = document.getElementById('wa-btn');
+  var vidStatus = document.getElementById('vid-status');
+  var current = null;
+
+  function setStatus(msg, err) { status.textContent = msg || ''; status.className = 'status' + (err ? ' err' : ''); }
+  function val(id) { return document.getElementById(id).value.trim(); }
+
+  function product() {
+    var el = form.querySelector('[name=product]:checked');
+    return el ? el.value : 'web';
+  }
+
+  function post(payload) {
+    if (!window.PLATFORM || !PLATFORM.API) return;
+    try {
+      fetch(PLATFORM.API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {
+      groom: val('f-groom'), bride: val('f-bride'),
+      date: val('f-date'), time: val('f-time'),
+      venue: val('f-venue'), phone: val('f-phone'), notes: val('f-notes')
+    };
+    if (!data.groom || !data.bride || !data.date || !data.time || !data.venue || !data.phone) {
+      setStatus('املا الاسمين و التاريخ و المكان و رقم الواتساب.', true); return;
+    }
+    if (!/^0?1[0-9]{8,9}$/.test(data.phone.replace(/\s|-/g, ''))) {
+      setStatus('رقم الواتساب شكله مش مظبوط.', true); return;
+    }
+
+    var prod = product();
+    var id = 'ORD-' + Date.now().toString(36).toUpperCase();
+    var link = location.origin + location.pathname.replace(/order\.html$/, '') + 'invite.html?d=' + encodeURIComponent(GEN.encode(data));
+
+    post({
+      action: 'order', id: id, product: prod,
+      couple: data.groom + ' و ' + data.bride,
+      date: data.date, time: data.time, venue: data.venue,
+      whatsapp: data.phone, notes: data.notes, link: link
+    });
+
+    if (!(window.PLATFORM && PLATFORM.API)) {
+      var names = { image: 'دعوة صورة - 100 جنيه', web: 'دعوة ويب - 150 جنيه', video: 'دعوة فيديو - 200 جنيه', bundle: 'الباقة الكاملة - 350 جنيه' };
+      var om = 'طلب جديد ' + id + '\n' +
+        'الباقة: ' + (names[prod] || prod) + '\n' +
+        'العروسين: ' + data.groom + ' و ' + data.bride + '\n' +
+        'التاريخ: ' + GEN.fmtDate(data.date) + ' - ' + GEN.fmtTime(data.time) + '\n' +
+        'المكان: ' + data.venue + '\n' +
+        'واتساب العريس: ' + data.phone + '\n' +
+        (data.notes ? 'ملاحظات: ' + data.notes + '\n' : '') +
+        'الدعوة: ' + link;
+      window.open('https://wa.me/' + ((window.PLATFORM || {}).WHATSAPP || '') + '?text=' + encodeURIComponent(om), '_blank', 'noopener');
+    }
+
+    current = data;
+    outLink.value = link;
+    var note = document.getElementById('result-note');
+    var showsWeb = prod === 'web' || prod === 'bundle';
+    document.getElementById('link-box').hidden = !showsWeb;
+    note.textContent = showsWeb ? 'ابعت اللينك ده لكل المدعوين.' : 'الدعوة جاهزة كصورة أو فيديو من الأزرار تحت.';
+
+    var waText = 'دعوة فرح ' + data.groom + ' و ' + data.bride + '\n' + GEN.fmtDate(data.date) + ' — ' + data.venue + '\n' + link;
+    waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+    result.hidden = false;
+    setStatus('');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    outLink.select(); outLink.setSelectionRange(0, 9999);
+    try { document.execCommand('copy'); setStatus('اتنسخ.'); } catch (e) { setStatus('انسخه بإيدك من الخانة.', true); }
+  });
+
+  document.getElementById('img-btn').addEventListener('click', function () {
+    if (!current) return;
+    document.fonts.ready.then(function () {
+      GEN.downloadCard(current, 'invitation-' + (current.groom || 'card') + '.png');
+    });
+  });
+
+  document.getElementById('vid-btn').addEventListener('click', function () {
+    if (!current) return;
+    vidStatus.textContent = 'بنسجل الفيديو، استنى ١٥ ثانية...';
+    document.fonts.ready.then(function () {
+      GEN.recordVideo(current, 15, function (blob, name) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        vidStatus.textContent = 'الفيديو اتحمل (' + (blob.size / 1048576).toFixed(1) + ' ميجا).';
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      }, function (err) { vidStatus.textContent = err; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
