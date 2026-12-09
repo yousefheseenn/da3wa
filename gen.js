@@ -184,3 +184,48 @@
     drawCard: drawCard, downloadCard: downloadCard, recordVideo: recordVideo
   };
 })();
+
+/* --- platform helpers: send to the Apps Script store and confirm it landed --- */
+GEN.post = function (payload) {
+  try {
+    if (!window.PLATFORM || !PLATFORM.API) return false;
+    fetch(PLATFORM.API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(function () {});
+    return true;
+  } catch (e) { return false; }
+};
+
+GEN.confirm = function (id, kind, id2) {
+  return new Promise(function (resolve) {
+    if (!window.PLATFORM || !PLATFORM.API) { resolve(false); return; }
+    var cb = 'da3wacb' + Math.random().toString(36).slice(2);
+    var s = document.createElement('script');
+    var done = false;
+    var t = setTimeout(function () { finish(false); }, 12000);
+    function finish(v) {
+      if (done) return; done = true;
+      clearTimeout(t);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+      resolve(v);
+    }
+    window[cb] = function (d) { finish(!!(d && d.found)); };
+    s.onerror = function () { finish(false); };
+    var url = PLATFORM.API + '?check=' + encodeURIComponent(id) + '&kind=' + encodeURIComponent(kind) +
+      (id2 ? '&check2=' + encodeURIComponent(id2) : '') + '&callback=' + cb;
+    s.src = url;
+    document.body.appendChild(s);
+  });
+};
+
+/* retry the confirmation a few times, then give up */
+GEN.confirmRetry = function (id, kind, id2, tries) {
+  var n = tries || 4;
+  function attempt(i) {
+    return GEN.confirm(id, kind, id2).then(function (ok) {
+      if (ok) return true;
+      if (i + 1 >= n) return false;
+      return new Promise(function (r) { setTimeout(r, 1400); }).then(function () { return attempt(i + 1); });
+    });
+  }
+  return attempt(0);
+};
