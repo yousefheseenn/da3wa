@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الطلبات — دعوة</title>
+<meta name="theme-color" content="#14100D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.ord{border:1px solid rgba(198,166,103,.22);border-radius:3px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.03)}
+.ord__top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ord__id{font-size:11px;color:var(--muted-2)}
+.ord__name{font-size:16px;font-weight:700}
+.ord__meta{font-size:13px;color:var(--muted);font-weight:300;margin-top:4px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--gold)}
+.pill--done{border-color:rgba(120,200,140,.5);color:#8FD6A0}
+.pill--work{border-color:rgba(230,200,120,.5);color:#E6C878}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">دعوة<span>.</span></a>
+  <nav class="nav"><a href="order.html">اطلب</a><a href="admin.html">الطلبات</a></nav>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <h2>الطلبات</h2>
+    <div class="orn"><span></span><i></i><span></span></div>
+    <p class="lede">كل طلب جديد بيظهر هنا مع بيانات العميل و ردود الحضور.</p>
+
+    <div class="card" id="key-box" style="margin-top:18px" hidden>
+      <div class="field"><label for="k">مفتاح الإدارة</label><input id="k" type="text" placeholder="المفتاح"></div>
+      <button class="btn btn--solid btn--wide" type="button" id="save-key">دخول</button>
+    </div>
+
+    <p class="status" id="status" style="margin-top:14px"></p>
+    <div id="list" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<footer class="foot"><p>دعوة — لوحة الطلبات</p></footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var API = (window.PLATFORM || {}).API || '';
+  var KEY = localStorage.getItem('da3wa_key') || (window.PLATFORM || {}).ADMIN_KEY || '';
+  var status = document.getElementById('status');
+  var list = document.getElementById('list');
+  function setStatus(m, err) { status.textContent = m || ''; status.className = 'status' + (err ? ' err' : ''); }
+  if (!API) { setStatus('لوحة الطلبات بتشتغل بعد ما نوصّل السيرفر. دلوقتي الطلبات بتوصلك على واتساب.', true); return; }
+  if (!KEY) { document.getElementById('key-box').hidden = false; }
+  document.getElementById('save-key').addEventListener('click', function () {
+    KEY = document.getElementById('k').value.trim();
+    localStorage.setItem('da3wa_key', KEY);
+    document.getElementById('key-box').hidden = true;
+    load();
+  });
+  function jsonp(url) {
+    return new Promise(function (resolve, reject) {
+      var cb = 'cb' + Math.random().toString(36).slice(2);
+      var s = document.createElement('script');
+      var t = setTimeout(function () { cleanup(); reject(new Error('timeout')); }, 15000);
+      function cleanup() { clearTimeout(t); delete window[cb]; if (s.parentNode) s.remove(); }
+      window[cb] = function (data) { cleanup(); resolve(data); };
+      s.onerror = function () { cleanup(); reject(new Error('network')); };
+      s.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'callback=' + cb;
+      document.body.appendChild(s);
+    });
+  }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function load() {
+    if (!KEY) return;
+    setStatus('بنحمّل الطلبات...');
+    jsonp(API + '?key=' + encodeURIComponent(KEY)).then(function (d) {
+      if (!d || !d.ok) { setStatus('المفتاح غلط أو السيرفر رد بخطأ.', true); return; }
+      setStatus('');
+      render(d.orders || [], d.rsvp || []);
+    }).catch(function () { setStatus('مش قادر أوصل للسيرفر.', true); });
+  }
+  function render(orders, rsvp) {
+    list.innerHTML = '';
+    if (!orders.length) { list.innerHTML = '<p class="note">مفيش طلبات لسه.</p>'; return; }
+    orders.slice().reverse().forEach(function (o) {
+      var mine = rsvp.filter(function (r) { return String(r.order_id) === String(o.id); });
+      var yes = mine.filter(function (r) { return (r.attend || '').indexOf('مش') === -1; }).length;
+      var el = document.createElement('article');
+      el.className = 'ord';
+      el.innerHTML =
+        '<div class="ord__top"><span class="ord__name">' + esc(o.couple) + '</span>' +
+        '<span class="pill ' + (o.status === 'done' ? 'pill--done' : o.status === 'work' ? 'pill--work' : '') + '">' +
+        (o.status === 'done' ? 'خلصت' : o.status === 'work' ? 'شغال عليها' : 'جديد') + '</span></div>' +
+        '<div class="ord__meta">' + esc(o.product) + ' · ' + esc(o.date) + ' ' + esc(o.time) + ' · ' + esc(o.venue) + '</div>' +
+        '<div class="ord__meta">واتساب: ' + esc(o.whatsapp) + ' · ردود: ' + mine.length + ' (حضور ' + yes + ')</div>' +
+        '<div class="ord__id">' + esc(o.id) + '</div>' +
+        '<div class="row">' +
+        '<a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="https://wa.me/' + esc(String(o.whatsapp || '').replace(/[^0-9]/g, '').replace(/^0/, '20')) + '">واتساب العميل</a>' +
+        (o.link ? '<a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="' + esc(o.link) + '">افتح الدعوة</a>' : '') +
+        '<button class="btn btn--sm btn--ghost" data-id="' + esc(o.id) + '" data-status="work">شغال</button>' +
+        '<button class="btn btn--sm btn--solid" data-id="' + esc(o.id) + '" data-status="done">خلصت</button>' +
+        '</div>';
+      list.appendChild(el);
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('button[data-id]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-id'), st = b.getAttribute('data-status');
+        fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'status', key: KEY, id: id, status: st }) })
+          .then(function () { load(); }).catch(function () { setStatus('التحديث فشل.', true); });
+      });
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
