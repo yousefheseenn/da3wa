@@ -78,3 +78,5 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);ba
 @media(min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
 @media(min-width:700px){.plans{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.status.ok{color:#8FD6A0}
+.status.err{color:#E9A08A}
