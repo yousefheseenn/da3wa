@@ -80,3 +80,62 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);ba
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .status.ok{color:#8FD6A0}
 .status.err{color:#E9A08A}
+
+/* ---------- landing v2 ---------- */
+.lp{background:#0E0B09}
+.topbar--float{position:sticky;top:0;z-index:30;background:rgba(14,11,9,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(198,166,103,.16);gap:10px}
+.topbar__cta{margin-inline-start:auto}
+@media(max-width:420px){.topbar__cta{display:none}}
+
+.hero2{position:relative;min-height:88svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:40px 20px 48px}
+.hero2__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero2__veil{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(90% 60% at 70% 10%,rgba(198,166,103,.20),transparent 60%),
+  linear-gradient(180deg,rgba(14,11,9,.92),rgba(14,11,9,.55) 38%,rgba(14,11,9,.93) 88%)}
+.hero2__in{max-width:560px;width:100%;margin:0 auto;text-align:center}
+.hero2 h1{font-family:var(--display);font-size:clamp(34px,10.5vw,58px);line-height:1.24;margin:14px 0 0;letter-spacing:-.5px}
+.hero2 h1 em{font-style:normal;color:var(--gold);display:inline-block}
+.hero2__sub{margin:16px auto 0;max-width:40ch;color:var(--muted);font-size:15px;font-weight:300;line-height:1.9}
+.trust{list-style:none;display:flex;justify-content:center;gap:18px;margin:30px 0 0;padding:16px 0 0;border-top:1px solid rgba(198,166,103,.18);flex-wrap:wrap}
+.trust li{font-size:12px;color:var(--muted-2);font-weight:300;display:flex;flex-direction:column;align-items:center;gap:2px}
+.trust b{font-size:15px;color:var(--gold);font-weight:700}
+
+.kicker{text-align:center;font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:500;margin:0}
+.section h2{margin-top:8px}
+
+.showcase{display:grid;gap:22px;margin-top:26px;align-items:center}
+.phone{position:relative;margin:0;border-radius:26px;border:1px solid rgba(198,166,103,.3);padding:8px;background:linear-gradient(180deg,rgba(198,166,103,.16),rgba(255,255,255,.02));box-shadow:0 24px 60px -30px rgba(0,0,0,.9);max-width:260px;justify-self:center}
+.phone img{border-radius:19px;display:block;width:100%}
+.showcase__list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.showcase__list li{font-size:14px;font-weight:300;color:var(--muted);padding-inline-start:20px;position:relative;line-height:1.8}
+.showcase__list li::before{content:"";position:absolute;inset-inline-start:2px;top:10px;width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg)}
+.showcase__list b{color:var(--ivory);font-weight:500}
+
+.plan{display:flex;flex-direction:column}
+.plan ul{flex:1}
+.plan__price{font-size:26px;letter-spacing:-.5px}
+.plan__price small{font-size:11px;letter-spacing:0}
+.plan__cta{display:block;text-align:center;margin-top:16px;padding:12px;border:1px solid rgba(198,166,103,.45);border-radius:2px;color:var(--gold);text-decoration:none;font-size:14px;font-weight:500}
+.plan__cta--solid{background:var(--gold);color:#1A1409;border-color:var(--gold);font-weight:700}
+.plan--featured{position:relative}
+
+.steps--big{gap:18px}
+.steps--big .step__n{flex:0 0 34px;height:34px;font-size:15px;background:rgba(198,166,103,.1)}
+.steps--big .step p{font-size:14px;line-height:1.9}
+
+.band{background:linear-gradient(180deg,rgba(198,166,103,.1),rgba(198,166,103,.02));border-top:1px solid rgba(198,166,103,.18);border-bottom:1px solid rgba(198,166,103,.18);padding:46px 20px;text-align:center}
+.band h2{font-family:var(--display);font-size:clamp(24px,6.6vw,32px)}
+.band p{color:var(--muted);font-size:14px;font-weight:300;margin-top:10px}
+
+.foot--big{padding:34px 20px 44px;text-align:center;border-top:1px solid rgba(198,166,103,.12)}
+.foot__brand{font-family:var(--display);font-size:24px;color:var(--ivory);margin-bottom:6px}
+.foot__brand span{color:var(--gold)}
+.foot--big a{color:var(--gold);text-decoration:none}
+
+@media(min-width:720px){
+  .showcase{grid-template-columns:280px 1fr;gap:34px}
+  .plans{grid-template-columns:1fr 1fr}
+  .hero2__in{text-align:start;margin-inline:auto;max-width:680px}
+  .trust{justify-content:flex-start}
+  .cta-row{justify-content:flex-start}
+}
